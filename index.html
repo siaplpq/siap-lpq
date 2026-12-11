@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SIAP-LPQ V10.82 | Integrasi hasil aplikasi anak ke tenant Al Ihsan: Supabase Auth, schema public, dan resolver multi-tenant. Baseline V10.81 dipertahankan. -->
+<!-- SIAP-LPQ V10.84 | Logo resmi SIAP LPQ pada form login; perbaikan scroll login dan aktivasi akun Android; integrasi hasil aplikasi anak ke tenant Al Ihsan: Supabase Auth, schema public, dan resolver multi-tenant. Baseline V10.81 dipertahankan. -->
 <!-- SIAP-LPQ V10.76 | QR sertifikat + verifikasi publik server-side. Baseline V10.75 dipertahankan; hanya proyek uji coba. -->
 <!-- SIAP-LPQ V10.73 | Financial save response handling + Syahriyah backend alignment. Based on V10.72; prior versions preserved. -->
 <!-- SIAP-LPQ V10.66 | Baseline: V10.65 | Tombol WhatsApp untuk pengiriman password sementara setelah reset. -->
@@ -232,6 +232,10 @@ button{font-size:14px;padding:10px 18px;min-height:44px}
 #modalViewDokumen .ttd-space{height:38px}
 #modalViewDokumen .ttd-nama{font-size:8.5px;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
 @media print{#modalViewDokumen .document-preview .kop-laporan-kas,#modalViewDokumen .laporan-ringkasan-pdf,#modalViewDokumen .ttd-laporan{break-inside:avoid;page-break-inside:avoid}}
+</style>
+<style id="v1084-login-brand-logo">
+#login-screen #login-logo{display:block;width:min(100%,280px);height:auto;max-height:112px;object-fit:contain;margin-inline:auto;border:0;border-radius:0;padding:0;background:transparent}
+@media(max-width:420px){#login-screen #login-logo{width:min(100%,250px);max-height:100px}}
 </style>
 <style id="rev04">
 header{background:linear-gradient(135deg,#064e3b 0%,#047857 45%,#059669 72%,#10b981 100%)!important}
@@ -788,6 +792,44 @@ main#main-content-area.management-user-active>.main-content-wrapper{display:bloc
 main#main-content-area .main-content-wrapper > #user.content-section.hidden{display:none!important;}
 main#main-content-area .main-content-wrapper > #user.content-section:not(.hidden){display:block!important;}
 </style>
+
+<style id="v1083-login-mobile-scroll-fix">
+/* V10.83: login dan aktivasi harus dapat discroll pada layar Android pendek. */
+#login-screen{
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+}
+#login-screen > .relative{
+  flex:0 0 auto!important;
+  min-height:min-content;
+}
+@media(max-height:850px),(max-width:600px){
+  #login-screen{
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    padding-top:max(16px,env(safe-area-inset-top))!important;
+    padding-bottom:max(20px,env(safe-area-inset-bottom))!important;
+  }
+  #login-screen > .relative{
+    margin:0 auto!important;
+    width:100%;
+    max-width:28rem;
+  }
+}
+/* Form ganti password pertama juga tidak boleh terpotong pada ponsel. */
+#first-password-change-screen{
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;
+}
+#first-password-change-screen > div{flex:0 0 auto!important;margin-top:auto;margin-bottom:auto;}
+@media(max-height:700px),(max-width:600px){
+  #first-password-change-screen{align-items:flex-start!important;justify-content:flex-start!important;}
+  #first-password-change-screen > div{margin:16px auto!important;}
+}
+</style>
 </head>
 <body id="app-body" class="bg-gradient-to-br from-slate-100 via-emerald-50/40 to-slate-100 font-sans text-slate-800 min-h-screen">
 
@@ -806,7 +848,7 @@ main#main-content-area .main-content-wrapper > #user.content-section:not(.hidden
 <div id="login-screen" class="fixed inset-0 bg-gradient-to-tr from-emerald-950 via-teal-900 to-emerald-900 z-[9000] flex items-center justify-center p-4" style="display:none">
 <div class="relative bg-white/90 backdrop-blur-xl rounded-3xl p-8 max-w-md w-full shadow-2xl border-2 border-amber-400/40 space-y-6">
 <button onclick="keluarSeketika()" class="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 hover:bg-rose-100 text-slate-500 btn-biasa"><i class="fa-solid fa-xmark"></i></button>
-<div class="text-center space-y-3 pt-2"><img id="login-logo" src="https://api.iconify.design/fluent-emoji-flat:open-book.svg" class="w-20 h-20 mx-auto object-contain rounded-full border-2 border-emerald-200 p-1"><h2 id="login-nama-tpq" class="text-xl font-extrabold text-emerald-950">SIAP LPQ</h2></div>
+<div class="text-center space-y-2 pt-2 pb-1"><img id="login-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMjIwIiB2aWV3Qm94PSIwIDAgNTYwIDIyMCI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwNjRlM2IiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzBmNzY2ZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBlNzQ5MCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmMWE4Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2ZiYmYyNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q5NzcwNiIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9InBhZ2UiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDFmYWU1Ii8+PC9saW5lYXJHcmFkaWVudD4KIDxmaWx0ZXIgaWQ9InNoYWRvdyIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTcwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjUiIHN0ZERldmlhdGlvbj0iNSIgZmxvb2QtY29sb3I9IiMwMjJjMjIiIGZsb29kLW9wYWNpdHk9Ii4yOCIvPjwvZmlsdGVyPgo8L2RlZnM+CjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI1NDQiIGhlaWdodD0iMjA0IiByeD0iNDIiIGZpbGw9IiNlY2ZkZjUiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSI4Ii8+CjxjaXJjbGUgY3g9IjExMiIgY3k9IjExMCIgcj0iNzgiIGZpbGw9InVybCgjYmcpIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iNyIgZmlsdGVyPSJ1cmwoI3NoYWRvdykiLz4KPHBhdGggZD0iTTExMiA0OCBDOTIgMjggNjUgMzQgNTQgNTEgQzc1IDUxIDkxIDYzIDEwMyA3OCBDMTA3IDgzIDExMCA4OSAxMTIgOTUgQzExNCA4OSAxMTcgODMgMTIxIDc4IEMxMzMgNjMgMTQ5IDUxIDE3MCA1MSBDMTU5IDM0IDEzMiAyOCAxMTIgNDhaIiBmaWxsPSJ1cmwoI2dvbGQpIi8+CjxwYXRoIGQ9Ik01NyAxMDMgUTgzIDkxIDEwOSAxMTEgTDEwOSAxNjIgUTgyIDE0MyA1NyAxNTNaIiBmaWxsPSJ1cmwoI3BhZ2UpIiBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTY3IDEwMyBRMTQxIDkxIDExNSAxMTEgTDExNSAxNjIgUTE0MiAxNDMgMTY3IDE1M1oiIGZpbGw9InVybCgjcGFnZSkiIHN0cm9rZT0iI2ZiYmYyNCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0xMTIgMTA4IEwxMTIgMTY1IiBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik03MCAxMTYgUTg3IDExMSA5OSAxMjMgTTcwIDEzMCBRODcgMTI1IDk5IDEzNyBNMTU0IDExNiBRMTM3IDExMSAxMjUgMTIzIE0xNTQgMTMwIFExMzcgMTI1IDEyNSAxMzciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmNzY2ZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMjE1IiB5PSIxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSI2NSIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZpbGw9IiMwNjRlM2IiPlNJQVA8L3RleHQ+Cjx0ZXh0IHg9IjIxNSIgeT0iMTc0IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNjUiIGZvbnQtd2VpZ2h0PSI5MDAiIGxldHRlci1zcGFjaW5nPSIxIiBmaWxsPSIjMGY3NjZlIj5MUFE8L3RleHQ+CjxwYXRoIGQ9Ik0yMTggMTg4IEg0OTIiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+" alt="Logo SIAP LPQ" class="w-full max-w-[280px] h-auto max-h-28 mx-auto object-contain drop-shadow-md"><h2 id="login-nama-tpq" class="text-xs font-semibold tracking-wide text-emerald-800">Sistem Informasi Administrasi &amp; Prestasi Lembaga Pendidikan Al-Qur'an</h2></div>
 <form onsubmit="handleLogin(event)" class="space-y-4 text-sm">
 <div><label class="block font-semibold mb-1 text-slate-700">Username</label><input type="text" id="login-username" required placeholder="Username" class="w-full border rounded-xl p-3 outline-emerald-600"></div>
 <div><label class="block font-semibold mb-1 text-slate-700">Password</label>
@@ -1571,7 +1613,7 @@ function siapReleaseBusyButtons(){try{document.querySelectorAll('form[data-siap-
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function forceShowLogin(){try{var sp=getEl('splash-screen'),lg=getEl('login-screen'),mn=getEl('main-app-container');if(lg)lg.style.display='flex';if(mn)mn.style.display='none';if(sp){sp.style.opacity='0';setTimeout(function(){if(sp)sp.style.display='none'},500)}}catch(e){}}
 function togglePasswordVisibility(){try{var input=getEl('login-password'),icon=getEl('password-toggle-icon');if(!input||!icon)return;if(input.type==='password'){input.type='text';icon.className='fa-solid fa-eye-slash'}else{input.type='password';icon.className='fa-solid fa-eye'}}catch(e){}}
-function updateAllLogos(){try{var def='https://api.iconify.design/fluent-emoji-flat:open-book.svg',logo=(db.profil&&db.profil.logo)?db.profil.logo:def,ids=['splash-logo','login-logo','sidebar-logo','dash-logo-animasi'];for(var i=0;i<ids.length;i++){var el=getEl(ids[i]);if(el){el.src=logo;el.onerror=function(){this.src=def}}}}catch(e){}}
+function updateAllLogos(){try{var def='https://api.iconify.design/fluent-emoji-flat:open-book.svg',logo=(db.profil&&db.profil.logo)?db.profil.logo:def,ids=['splash-logo','sidebar-logo','dash-logo-animasi'];for(var i=0;i<ids.length;i++){var el=getEl(ids[i]);if(el){el.src=logo;el.onerror=function(){this.src=def}}}}catch(e){}}
 function namaMetodeLembaga(){return String(db&&db.profil&&db.profil.metode||'').trim()}
 function updateMetodeLabels(){try{var m=namaMetodeLembaga()||'Metode',labels=['th-metode-prestasi','th-metode-wali-prestasi','th-metode-kenaikan','label-prev-metode'];for(var i=0;i<labels.length;i++){var el=getEl(labels[i]);if(el)el.innerText=m}var lk=getEl('label-metode-kenaikan');if(lk)lk.innerText='Nilai '+m;var lp=getEl('label-metode-prestasi');if(lp)lp.innerText=m;var ph=getEl('p_halaman');if(ph){ph.placeholder='Contoh: '+m+' Jilid 2 Hal 12';ph.setAttribute('aria-label',m+' / capaian pembelajaran')}var nk=getEl('k_nilai_jilid');if(nk){nk.placeholder='Nilai '+m;nk.setAttribute('aria-label','Nilai '+m)}}catch(e){}}
 
