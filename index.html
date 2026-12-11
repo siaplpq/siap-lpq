@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- SIAP-LPQ V10.84 | Logo resmi SIAP LPQ pada form login; perbaikan scroll login dan aktivasi akun Android; integrasi hasil aplikasi anak ke tenant Al Ihsan: Supabase Auth, schema public, dan resolver multi-tenant. Baseline V10.81 dipertahankan. -->
 <!-- SIAP-LPQ V10.76 | QR sertifikat + verifikasi publik server-side. Baseline V10.75 dipertahankan; hanya proyek uji coba. -->
-<!-- SIAP-LPQ V10.85 | Tombol kembali per modul + ikon 3D berwarna. Based on V10.72; prior versions preserved. -->
+<!-- SIAP-LPQ V10.86 | Tombol kembali per modul + ikon 3D berwarna. Based on V10.72; prior versions preserved. -->
 <!-- SIAP-LPQ V10.66 | Baseline: V10.65 | Tombol WhatsApp untuk pengiriman password sementara setelah reset. -->
 <!-- V10.65 tetap dipertahankan sebagai baseline; database produksi tidak disentuh. -->
 <!-- SIAP-LPQ V10.63 | Baseline: V10.21 | Perbaikan: validasi hasil CRUD guru, pengguna, akun wali, informasi. Baseline tidak ditimpa. -->
@@ -232,6 +232,7 @@ button{font-size:14px;padding:10px 18px;min-height:44px}
 #modalViewDokumen .ttd-space{height:38px}
 #modalViewDokumen .ttd-nama{font-size:8.5px;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
 @media print{#modalViewDokumen .document-preview .kop-laporan-kas,#modalViewDokumen .laporan-ringkasan-pdf,#modalViewDokumen .ttd-laporan{break-inside:avoid;page-break-inside:avoid}}
+
 </style>
 <style id="v1084-login-brand-logo">
 #login-screen #login-logo{display:block;width:min(100%,280px);height:auto;max-height:112px;object-fit:contain;margin-inline:auto;border:0;border-radius:0;padding:0;background:transparent}
@@ -3850,6 +3851,42 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(verifikasiSer
 <script>
 (function(){var modal=document.getElementById('modalResetWhatsapp');if(!modal)return;var observer=new MutationObserver(function(){modal.style.display=modal.classList.contains('hidden')?'none':'flex'});observer.observe(modal,{attributes:true,attributeFilter:['class']});})();
 </script>
+
+<!-- V10.87: actual Font Awesome-to-color-emoji replacement; old glyph classes are removed. -->
+<style id="siap-emoji-icon-style-v1087">
+.siap-emoji-icon{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif!important;font-style:normal!important;font-weight:normal!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1.12!important;vertical-align:middle!important;min-width:1.15em;filter:drop-shadow(0 2px 1px rgba(0,0,0,.22)) drop-shadow(0 1px 2px rgba(255,255,255,.45));text-shadow:0 1px 0 rgba(255,255,255,.35);transform:translateY(-.03em);}
+.siap-emoji-icon.icon-large{font-size:1.35em!important}
+</style>
+<script id="siap-emoji-icon-replacement-v1087">
+(function(){
+'use strict';
+var map={'fa-book-open': '📖', 'fa-xmark': '✖️', 'fa-bullhorn': '📢', 'fa-pen-to-square': '📝', 'fa-receipt': '🧾', 'fa-wallet': '👛', 'fa-trash': '🗑️', 'fa-chalkboard-user': '👩\u200d🏫', 'fa-calendar-days': '🗓️', 'fa-clipboard-user': '📋', 'fa-file-pdf': '📕', 'fa-trash-can': '🗑️', 'fa-award': '🏅', 'fa-whatsapp': '💬', 'fa-paper-plane': '📨', 'fa-calendar-day': '📅', 'fa-users': '👥', 'fa-rotate': '🔄', 'fa-chart-pie': '🥧', 'fa-hand-holding-heart': '🤲', 'fa-lock': '🔒', 'fa-chevron-down': '🔽', 'fa-eye': '👁️', 'fa-shield-halved': '🛡️', 'fa-user-graduate': '🎓', 'fa-circle-info': 'ℹ️', 'fa-floppy-disk': '💾', 'fa-plus': '➕', 'fa-database': '🗄️', 'fa-inbox': '📥', 'fa-cash-register': '🧾', 'fa-clipboard-check': '📋', 'fa-gear': '⚙️', 'fa-trophy': '🏆', 'fa-filter': '🔽', 'fa-magnifying-glass': '🔍', 'fa-arrow-down': '⬇️', 'fa-arrow-up': '⬆️', 'fa-user-plus': '👤', 'fa-download': '📥', 'fa-clock-rotate-left': '🕘', 'fa-play': '▶️', 'fa-user-gear': '👤', 'fa-circle': '🔵', 'fa-file-invoice-dollar': '💵', 'fa-chevron-up': '🔼', 'fa-check': '✅', 'fa-certificate': '🎖️', 'fa-bars': '☰', 'fa-mosque': '🕌', 'fa-book-quran': '📗', 'fa-hand-holding-dollar': '💰', 'fa-calendar-star': '🌟', 'fa-chart-column': '📊', 'fa-comment-dots': '💬', 'fa-chart-line': '📈', 'fa-file-excel': '📗', 'fa-file-pen': '📝', 'fa-list': '📋', 'fa-calendar-check': '📆', 'fa-coins': '🪙', 'fa-magnifying-glass-chart': '📊', 'fa-users-gear': '👥', 'fa-address-book': '📒', 'fa-file-image': '🖼️', 'fa-file-lines': '📄', 'fa-right-from-bracket': '🚪', 'fa-user-pen': '🧑\u200d💻', 'fa-arrow-left': '⬅️', 'fa-triangle-exclamation': '⚠️', 'fa-rotate-left': '↩️', 'fa-plus-circle': '➕', 'fa-pen': '✏️', 'fa-reply': '↩️', 'fa-location-dot': '📍', 'fa-layer-group': '🗂️', 'fa-key': '🔑', 'fa-user': '👤', 'fa-address-card': '🪪', 'fa-arrow-right': '➡️', 'fa-ban': '🚫', 'fa-bell': '🔔', 'fa-book': '📚', 'fa-book-bible': '📖', 'fa-calendar': '📅', 'fa-chart-bar': '📊', 'fa-check-circle': '✅', 'fa-check-double': '☑️', 'fa-circle-check': '✅', 'fa-circle-xmark': '❌', 'fa-clock': '🕒', 'fa-comment': '💬', 'fa-comments': '🗨️', 'fa-compass': '🧭', 'fa-credit-card': '💳', 'fa-ellipsis': '⋯', 'fa-envelope': '✉️', 'fa-eraser': '🧽', 'fa-eye-slash': '🙈', 'fa-face-grin-stars': '🤩', 'fa-face-smile': '😊', 'fa-file': '📄', 'fa-file-export': '📤', 'fa-file-import': '📥', 'fa-folder': '📁', 'fa-folder-open': '📂', 'fa-gauge': '🎛️', 'fa-gauge-high': '🚀', 'fa-gears': '⚙️', 'fa-graduation-cap': '🎓', 'fa-grip': '⠿', 'fa-hand-sparkles': '✨', 'fa-hands-praying': '🤲', 'fa-heart': '❤️', 'fa-heart-pulse': '💗', 'fa-hourglass-half': '⌛', 'fa-house': '🏠', 'fa-id-card': '🪪', 'fa-kaaba': '🕋', 'fa-lightbulb': '💡', 'fa-list-check': '☑️', 'fa-map': '🗺️', 'fa-map-marker-alt': '📍', 'fa-medal': '🏅', 'fa-message': '💬', 'fa-microphone-lines': '🎙️', 'fa-money-bill': '💵', 'fa-money-bill-wave': '💸', 'fa-phone': '📞', 'fa-phone-volume': '📱', 'fa-print': '🖨️', 'fa-route': '🛣️', 'fa-sack-dollar': '💰', 'fa-school': '🏫', 'fa-screwdriver-wrench': '🛠️', 'fa-search': '🔍', 'fa-shield': '🛡️', 'fa-sliders': '🎚️', 'fa-sparkles': '✨', 'fa-star': '⭐', 'fa-table-cells-large': '▦', 'fa-upload': '📤', 'fa-user-check': '👤', 'fa-user-group': '👥', 'fa-user-shield': '🛡️', 'fa-user-tie': '👔', 'fa-wrench': '🔧'};
+function replaceIcon(el){
+ if(!el||el.nodeType!==1||el.dataset.siapEmojiDone==='1')return;
+ var names=Array.from(el.classList||[]);
+ var key=names.find(function(c){return Object.prototype.hasOwnProperty.call(map,c)});
+ if(!key)return;
+ var emoji=map[key];
+ el.textContent=emoji;
+ names.forEach(function(c){if(/^fa-(solid|regular|brands)$/.test(c)||/^fa-[a-z0-9-]+$/.test(c))el.classList.remove(c)});
+ el.classList.add('siap-emoji-icon');
+ el.setAttribute('aria-label',el.getAttribute('aria-label')||emoji);
+ el.setAttribute('role','img');
+ el.dataset.siapEmojiDone='1';
+}
+function scan(root){
+ if(!root)return;
+ if(root.nodeType===1){replaceIcon(root);}
+ if(root.querySelectorAll)root.querySelectorAll('i[class*="fa-"]').forEach(replaceIcon);
+}
+function start(){scan(document);
+ var observer=new MutationObserver(function(records){records.forEach(function(r){if(r.type==='childList')r.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n)});else if(r.type==='attributes')replaceIcon(r.target);});});
+ observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+
 </body>
 </html>
 <!-- V10.77: QR loader retry/fallback + laporan hasil kenaikan jilid dengan QR token sertifikat yang sama. Baseline V10.76 dipertahankan. -->
