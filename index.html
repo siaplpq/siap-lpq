@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- SIAP-LPQ V10.84 | Logo resmi SIAP LPQ pada form login; perbaikan scroll login dan aktivasi akun Android; integrasi hasil aplikasi anak ke tenant Al Ihsan: Supabase Auth, schema public, dan resolver multi-tenant. Baseline V10.81 dipertahankan. -->
 <!-- SIAP-LPQ V10.76 | QR sertifikat + verifikasi publik server-side. Baseline V10.75 dipertahankan; hanya proyek uji coba. -->
-<!-- SIAP-LPQ V10.73 | Financial save response handling + Syahriyah backend alignment. Based on V10.72; prior versions preserved. -->
+<!-- SIAP-LPQ V10.85 | Tombol kembali per modul + ikon 3D berwarna. Based on V10.72; prior versions preserved. -->
 <!-- SIAP-LPQ V10.66 | Baseline: V10.65 | Tombol WhatsApp untuk pengiriman password sementara setelah reset. -->
 <!-- V10.65 tetap dipertahankan sebagai baseline; database produksi tidak disentuh. -->
 <!-- SIAP-LPQ V10.63 | Baseline: V10.21 | Perbaikan: validasi hasil CRUD guru, pengguna, akun wali, informasi. Baseline tidak ditimpa. -->
@@ -604,8 +604,7 @@ body.role-wali-santri #utility { display:none !important; }
 #siap-app-footer{padding-bottom:calc(7px + env(safe-area-inset-bottom))!important}
 @media(max-width:520px){#main-content-area .main-content-wrapper{padding-bottom:calc(205px + env(safe-area-inset-bottom))!important}}
 /* Tombol kembali global untuk layar/modul aktif. */
-#siap-global-back{display:none;align-items:center;gap:6px;border:1px solid rgba(245,158,11,.45);border-radius:10px;padding:7px 10px;min-height:38px;background:#064e3b;color:#fef3c7;font-size:12px;font-weight:700;white-space:nowrap}
-#siap-global-back:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+#siap-global-back{display:none!important}
 </style>
 
 <style id="siap-v10-46-footer-sidebar-back">
@@ -830,6 +829,35 @@ main#main-content-area .main-content-wrapper > #user.content-section:not(.hidden
   #first-password-change-screen > div{margin:16px auto!important;}
 }
 </style>
+
+<style id="siap-v10-85-context-back-and-3d-icons">
+/* Tombol kembali berada di dalam modul aktif, bukan header global. */
+.siap-module-back-wrap{display:flex;align-items:center;justify-content:flex-start;width:100%;margin:0 0 12px;position:relative;z-index:2}
+.siap-module-back{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 15px!important;border-radius:13px!important;color:#fff!important;background:linear-gradient(145deg,#0f766e 0%,#047857 48%,#064e3b 100%)!important;border:1px solid rgba(255,255,255,.72)!important;border-bottom-color:rgba(2,44,34,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(2,44,34,.24),0 3px 0 rgba(2,44,34,.35),0 6px 12px rgba(2,44,34,.2)!important;font-weight:800;font-size:12px}
+.siap-module-back i{color:#fde68a!important;font-size:15px}
+.siap-module-back:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+/* Seluruh ikon Font Awesome memperoleh warna yang lebih hidup dan efek timbul 3D. */
+i.fa-solid,i.fa-regular,i.fa-brands{
+  -webkit-text-stroke:.25px rgba(255,255,255,.28);
+  text-shadow:0 1px 0 rgba(255,255,255,.48),0 2px 0 rgba(15,23,42,.20),0 3px 4px rgba(15,23,42,.30);
+  filter:drop-shadow(0 1px 1px rgba(15,23,42,.22)) saturate(1.28) contrast(1.06);
+  transform:translateZ(0);
+  transition:filter .16s ease,transform .16s ease;
+}
+button:hover i.fa-solid,button:hover i.fa-regular,button:hover i.fa-brands,
+[role="button"]:hover i.fa-solid,[role="button"]:hover i.fa-regular,[role="button"]:hover i.fa-brands{
+  filter:drop-shadow(0 2px 2px rgba(15,23,42,.30)) saturate(1.45) brightness(1.08);
+  transform:translateY(-1px);
+}
+/* Ikon SVG dan gambar ikon juga diberi kedalaman tanpa mengubah warna sumbernya. */
+button svg,button img[src*="iconify"],.nav-link svg,.nav-link img[src*="iconify"],#siap-bottom-nav svg,#siap-bottom-nav img[src*="iconify"]{
+  filter:drop-shadow(0 2px 2px rgba(15,23,42,.28)) saturate(1.25);
+}
+.siap-module-back i{filter:drop-shadow(0 1px 0 rgba(255,255,255,.65)) drop-shadow(0 2px 2px rgba(0,0,0,.3))!important}
+@media(max-width:520px){.siap-module-back-wrap{margin-bottom:10px}.siap-module-back{min-height:42px;padding:9px 14px!important}}
+@media(prefers-reduced-motion:reduce){i.fa-solid,i.fa-regular,i.fa-brands{transition:none!important}}
+</style>
+
 </head>
 <body id="app-body" class="bg-gradient-to-br from-slate-100 via-emerald-50/40 to-slate-100 font-sans text-slate-800 min-h-screen">
 
@@ -890,7 +918,7 @@ main#main-content-area .main-content-wrapper > #user.content-section:not(.hidden
 </aside>
 <main id="main-content-area" class="flex-1 flex flex-col h-screen overflow-y-auto">
 <header class="p-3 px-4 flex justify-between items-center z-10 sticky top-0">
-<div class="flex items-center gap-2"><button id="siap-global-back" type="button" onclick="siapKembaliKeDashboard()" aria-label="Kembali ke dashboard"><i class="fa-solid fa-arrow-left"></i><span>Kembali</span></button><button class="text-amber-300 text-lg btn-biasa p-1.5 rounded-xl" onclick="toggleSidebar(event)"><i class="fa-solid fa-bars"></i></button><div><h1 id="page-title" class="text-xl md:text-2xl font-bold text-amber-300">Dashboard LPQ</h1><p class="text-[10px] font-semibold text-emerald-200 tracking-wider uppercase mt-0"><i class="fa-solid fa-mosque mr-1"></i>SISTEM INFORMASI ADMINISTRASI &amp; PRESTASI LPQ</p></div></div>
+<div class="flex items-center gap-2"><button class="text-amber-300 text-lg btn-biasa p-1.5 rounded-xl" onclick="toggleSidebar(event)"><i class="fa-solid fa-bars"></i></button><div><h1 id="page-title" class="text-xl md:text-2xl font-bold text-amber-300">Dashboard LPQ</h1><p class="text-[10px] font-semibold text-emerald-200 tracking-wider uppercase mt-0"><i class="fa-solid fa-mosque mr-1"></i>SISTEM INFORMASI ADMINISTRASI &amp; PRESTASI LPQ</p></div></div>
 <div class="flex items-center gap-2"><span id="user-badge" class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-xl"></span><span id="header-tpq-label" class="text-[11px] font-bold bg-gradient-to-r from-amber-400 to-amber-500 text-emerald-900 px-3 py-1 rounded-xl hidden sm:inline-block">TPQ</span></div></header>
 <div class="main-content-wrapper p-5 md:p-6 flex-1 space-y-5">
 
@@ -2009,13 +2037,23 @@ function siapInitFooterClearance(){
 document.addEventListener('input',function(e){var f=e.target&&e.target.closest?e.target.closest('form'):null;if(f)f.setAttribute('data-siap-dirty','1')},true);
 document.addEventListener('change',function(e){var f=e.target&&e.target.closest?e.target.closest('form'):null;if(f)f.setAttribute('data-siap-dirty','1')},true);
 document.addEventListener('reset',function(e){var f=e.target;setTimeout(function(){if(f&&f.removeAttribute)f.removeAttribute('data-siap-dirty')},0)},true);
+function siapRenderModuleBackButton(sectionId){
+  try{
+    document.querySelectorAll('.siap-module-back-wrap').forEach(function(n){n.remove()});
+    if(!sectionId||sectionId==='dashboard')return;
+    var section=getEl(sectionId);if(!section)return;
+    var wrap=document.createElement('div');wrap.className='siap-module-back-wrap';
+    wrap.innerHTML='<button type="button" class="siap-module-back" onclick="siapKembaliKeDashboard()" aria-label="Kembali ke menu sebelumnya"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Kembali</span></button>';
+    section.insertBefore(wrap,section.firstChild);
+  }catch(e){console.warn('Tombol kembali modul:',e)}
+}
 function showSection(id,options){
   try{
     options=options||{};
     if(currentUser&&currentUser.role==='Wali Santri'&&['dashboard','kurikulum','jadwal','absensi','utility','wali-tunggakan','wali-pembayaran','wali-prestasi','wali-kenaikan'].indexOf(id)<0){showNotif('Menu ini tidak tersedia untuk role Wali Santri.','error');return}
     if(!options.fromBack&&currentActiveSection&&currentActiveSection!==id){siapSectionHistory.push(currentActiveSection);if(siapSectionHistory.length>30)siapSectionHistory.shift()}
     currentActiveSection=id;
-    var backBtn=getEl('siap-global-back');if(backBtn)backBtn.style.display=id==='dashboard'?'none':'inline-flex';
+    siapRenderModuleBackButton(id);
     updateSiapBottomNavActive(id);
     var mainArea=getEl('main-content-area');
     if(mainArea)mainArea.classList.toggle('module-top-gap-fixed', id==='pesan_masuk'||id==='informasi'||id==='penghapus');
